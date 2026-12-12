@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azwad Sifat · AI Engineer</title>
+<meta name="description" content="Azwad Sifat, AI engineer: LLM apps, RAG with citations, LangChain agents with memory, LangGraph and multi-agent systems. Ten builds, explained.">
+<meta property="og:title" content="Azwad Sifat · AI Engineer">
+<meta property="og:description" content="Azwad Sifat, AI engineer: LLM apps, RAG with citations, LangChain agents with memory, LangGraph and multi-agent systems. Ten builds, explained.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sifatazwad879-coder.github.io/AI-Engineer/">
+<link rel="canonical" href="https://sifatazwad879-coder.github.io/AI-Engineer/">
+<meta name="theme-color" content="#0b0c17">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--mint:#a99bff;--mint-rgb:169,155,255;--mint-soft:rgba(169,155,255,.14);--ice:#b4efe6;--ice-rgb:180,239,230;--ice-soft:rgba(180,239,230,.22);--glow-rgb:123,108,246;--night:#0b0c17;--panel:#141727;--panel-2:#1d2238;--line:#242a43;--line-2:#343c5b}</style>
+</head>
+<body class="ai">
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-inner wrap">
+    <div class="planet-space" aria-hidden="true"></div>
+    <h1 class="hero-name">Azwad Sifat</h1>
+    <p class="hero-role"><span>AI Engineer</span><span class="sep"> · </span><span>LLM apps · RAG · Agents</span></p>
+    <p class="hero-pitch">I build LLM applications end to end in Python: <b>streaming chatbots</b> that track their own cost, <b>RAG over private documents</b> with cited answers, <b>tool-using agents</b> with memory, and <b>LangGraph multi-agent workflows</b>. Before this, 4+ years at Google growing Gemini AI subscriptions.</p>
+    <div class="ctas"><a class="btn primary" href="#builds">See the ten builds</a><a class="btn" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact me</a></div>
+    <p class="status"><span class="pulse" aria-hidden="true"></span>Open to remote roles · UTC+6, works any time zone</p>
+  </div>
+</header>
+<main>
+<section id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Capabilities</span><h2 id="stack-h">Four layers of an LLM product</h2><p>Each layer builds on the one before: a solid model call, then retrieval, then tools and memory, then graphs of agents.</p></div>
+    <div class="caps"><article class="tile cap" style="--acc:var(--mint)"><svg viewBox="0 0 24 24" class="cap-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>LLM apps</h3><p>Streaming chat, prompts, parameters, tokens, context windows, cost</p></article><article class="tile cap" style="--acc:var(--ice)"><svg viewBox="0 0 24 24" class="cap-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h3>Retrieval</h3><p>Embeddings, chunking, Chroma, semantic search, cited answers</p></article><article class="tile cap" style="--acc:#f6a66a"><svg viewBox="0 0 24 24" class="cap-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg><h3>Agents</h3><p>Tools, web search, MCP, memory, middleware</p></article><article class="tile cap" style="--acc:var(--mint)"><svg viewBox="0 0 24 24" class="cap-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg><h3>Orchestration</h3><p>LangGraph state graphs, review loops, multi-agent</p></article></div>
+  </div>
+</section>
+<section id="builds" aria-labelledby="builds-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Builds</span><h2 id="builds-h">Ten builds, one orbit at a time</h2><p>Each one is a working Python project, from a raw API call up to a supervisor that manages a team of agents.</p></div>
+    <article class="tile flow-tile">
+  <div class="flow-head"><span class="eyebrow">Pipeline · Planet 04</span><h3>RAG that cites its sources</h3>
+  <p>Six steps from a folder of PDFs to an answer you can check. If the sources don't cover the question, it says so instead of guessing.</p></div>
+  <ol class="flow"><li class="node n0"><i>PDF</i><b>Load</b><span>pypdf</span></li><li class="node n1"><i>≡</i><b>Chunk</b><span>tiktoken-aware</span></li><li class="node n2"><i>⟨v⟩</i><b>Embed</b><span>MiniLM, normalised</span></li><li class="node n3"><i>DB</i><b>Store</b><span>Chroma, cosine HNSW</span></li><li class="node n4"><i>?</i><b>Retrieve</b><span>top-k by meaning</span></li><li class="node n5"><i>LLM</i><b>Answer</b><span>with [Source N]</span></li></ol>
+  <p class="tools">Chunks are keyed by an MD5 of their content, so re-ingesting a document never duplicates it.</p>
+</article><div class="work builds"><article class="tile case build" style="--acc:var(--mint)"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 01 · Chatbot</span></div><h3>Streaming LLM chatbot with token budgets</h3><p class="desc">Terminal chatbot on the Groq OpenAI-compatible API that streams replies and controls its own cost.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>Sliding-window trimming plus summaries of early turns to fit the context window</li><li>Token counting (Llama 3.1 tokenizer, tiktoken), prompt cap and daily token budget</li><li>Estimated cost per session; object-oriented design; system role and LLM parameters tuned</li></ul></div><p class="tools">Python · OpenAI SDK · Groq · Transformers · tiktoken</p></article><article class="tile case build" style="--acc:var(--ice)"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 02 · Classifier</span></div><h3>Sentiment and zero-shot classifier</h3><p class="desc">Sentiment analysis with a prompted LLM, plus a local zero-shot classifier that needs no API calls.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>Prompt-engineered LLM labels</li><li>NLI zero-shot with a BERT-family model (DistilBERT-MNLI)</li><li>Hugging Face pipeline running fully on device</li></ul></div><p class="tools">Transformers · PyTorch · Groq</p></article><article class="tile case build" style="--acc:#f6a66a"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 03 · Embeddings</span></div><h3>Semantic search with embeddings</h3><p class="desc">Turns sentences into vectors and ranks them by meaning rather than keywords.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>all-MiniLM-L6-v2 via Sentence Transformers</li><li>Cosine similarity written by hand, then with util.semantic_search</li></ul></div><p class="tools">sentence-transformers · NumPy</p></article><article class="tile case build" style="--acc:var(--mint)"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 04 · RAG</span></div><h3>RAG: chat with your PDFs</h3><p class="desc">Question answering over a PDF knowledge base that only answers from its sources and cites them.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>pypdf loading, token-aware chunking, normalised MiniLM embeddings</li><li>Persistent Chroma (cosine HNSW); MD5 IDs make re-ingestion idempotent</li><li>Grounded-only system prompt with [Source N] citations and an explicit “not enough information” fallback</li></ul></div><p class="tools">LangChain · Chroma · HF embeddings · pypdf · Groq</p></article><article class="tile case build" style="--acc:var(--ice)"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 05 · Agent</span></div><h3>Web-search AI agent</h3><p class="desc">LangChain agent that decides when to call tools and keeps context across turns.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>create_agent with Tavily web search and a custom tool</li><li>Conversation loop with running message history</li><li>Tool access through the Model Context Protocol (MCP)</li></ul></div><p class="tools">LangChain · langchain-groq · Tavily · MCP</p></article><article class="tile case build" style="--acc:#f6a66a"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 06 · Structured</span></div><h3>Structured data extraction</h3><p class="desc">Pulls clean, typed records out of free text so downstream code can trust them.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>PromptTemplate, ChatPromptTemplate, MessagesPlaceholder</li><li>with_structured_output (JSON Schema) into Pydantic models</li></ul></div><p class="tools">LangChain · Pydantic · JSON Schema</p></article><article class="tile case build" style="--acc:var(--mint)"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 07 · Memory</span></div><h3>Persistent agent memory</h3><p class="desc">Agents that remember across sessions and keep separate conversation threads.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>Checkpointers: InMemorySaver, then PostgresSaver</li><li>Thread IDs per conversation; history read back from Postgres</li></ul></div><p class="tools">LangGraph checkpoint · PostgreSQL</p></article><article class="tile case build" style="--acc:var(--ice)"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 08 · Middleware</span></div><h3>Agent middleware</h3><p class="desc">Controls agent behaviour without touching the agent&#x27;s core logic.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>SummarizationMiddleware auto-compresses long chats</li></ul></div><p class="tools">LangChain middleware</p></article><article class="tile case build" style="--acc:#f6a66a"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 09 · LangGraph</span></div><h3>Write → review → revise workflow</h3><p class="desc">Stateful graph that drafts an article, scores it and revises until it is good enough.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>Draft node and scoring node with conditional edges</li><li>Loops until a score of 10 or 3 revisions, feeding back reviewer notes</li></ul></div><p class="tools">LangGraph · Groq</p></article><article class="tile case build" style="--acc:var(--mint)"><div class="b-top"><span class="orb" aria-hidden="true"><i></i></span><span class="eyebrow">Planet 10 · Multi-agent</span></div><h3>Multi-agent supervisor</h3><p class="desc">A team of agents where one supervisor delegates to specialists.</p><div class="viz"><span class="viz-h">How it works</span><ul class="ticks"><li>Supervisor pattern: specialists exposed as tools</li></ul></div><p class="tools">LangChain · LangGraph</p></article></div>
+  </div>
+</section>
+<section id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">About</span><h2 id="about-h">From growing an AI product to building them</h2></div>
+    <div class="about-grid">
+  <div class="bio-col"><p class="bio">AI engineer who builds LLM applications end to end in Python: <b>streaming chatbots</b> with token budgets and cost tracking, <b>RAG over private documents</b> with cited, grounded answers, <b>tool-using agents</b> with Postgres-backed memory, and <b>LangGraph workflows and multi-agent supervisors</b>.</p><p class="bio">Before this, 4+ years at Google growing <b>Gemini AI subscriptions</b> and YouTube Premium: <b>$5M a year</b> in paid media, with SQL, GA4 and Looker every day. I build with the user, the cost per call and the target metric in view.</p></div>
+  <article class="tile role"><div class="role-top"><h3>Marketer &amp; Copywriter</h3><span class="when">2022 – Present</span></div><p class="role-org">Google <span>· Remote</span></p><div class="chips"><span class="chip">Gemini AI subscriptions</span><span class="chip">YouTube Premium</span><span class="chip">YouTube ads</span></div><p class="role-note">The data, experimentation and automation habits I bring to AI engineering.</p><ul class="ticks"><li><b>Grew paid acquisition for Gemini AI subscriptions</b> and YouTube Premium, owning <b>$5M a year</b> ($400K+/month) across Google, Meta and TikTok.</li><li><b>Data every day:</b> SQL, GA4, AppsFlyer and Looker to analyse CPA, ROAS, CAC/LTV and cohort retention, then turn it into budget and roadmap decisions.</li><li><b>Ran experiments at scale:</b> built a Meta A/B testing framework that cut CAC 25% and lifted conversion rate 30%.</li><li><b>Automated workflows:</b> HubSpot, Zapier and Calendly nurture funnel tracked to closed-won revenue: demo bookings +40%, 10+ hrs/week saved.</li><li><b>Documented systems:</b> wrote the Paid Ads Team Playbook (Notion, Loom): setup errors −90%, onboarding cut to 3 days.</li></ul></article>
+</div>
+<h3 class="sub-h">Why hire me</h3>
+<div class="fit"><article class="tile"><h4>Full LLM stack</h4><p>From a raw API call and a tokenizer up to multi-agent graphs, in plain Python.</p></article><article class="tile"><h4>Grounded by default</h4><p>RAG answers cite their sources and say so when the sources run out.</p></article><article class="tile"><h4>Cost-aware</h4><p>Token counting, budgets and cost estimates are built in from the first prototype.</p></article><article class="tile"><h4>AI product sense</h4><p>4+ years growing Gemini AI subscriptions: I know what users pay for.</p></article></div>
+<h3 class="sub-h">Professional training</h3>
+<article class="tile funnel train"><span class="eyebrow">NeonLearn · 8.5 h · 10 projects</span><h4>AI Engineering Full Course</h4><dl class="kv"><dt>Covers</dt><dd>LLMs and Hugging Face, the Groq API, tokens and tokenizers, streaming, context management, NLI and BERT, embeddings, RAG with Chroma, LangChain agents and MCP, structured output, checkpointers, middleware, LangGraph and multi-agent systems.</dd></dl></article>
+  </div>
+</section>
+<section id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Skills &amp; stack</span><h2 id="skills-h">What I work with</h2></div>
+    <div class="skills">
+  <article class="tile stack"><div><h3>LLM engineering</h3><div class="chips"><span class="chip">Prompt engineering</span><span class="chip">System prompts</span><span class="chip">LLM parameters</span><span class="chip">Streaming</span><span class="chip">Tokenization</span><span class="chip">Context-window management</span><span class="chip">Conversation summarisation</span><span class="chip">Token budgets &amp; cost estimation</span></div></div><div><h3>Retrieval &amp; RAG</h3><div class="chips"><span class="chip">Embeddings</span><span class="chip">Cosine similarity</span><span class="chip">Semantic search</span><span class="chip">Chunking</span><span class="chip">Vector databases</span><span class="chip">Grounded generation</span><span class="chip">Source citations</span></div></div><div><h3>Agents &amp; orchestration</h3><div class="chips"><span class="chip">Tool calling</span><span class="chip">Web-search agents</span><span class="chip">MCP</span><span class="chip">Checkpointers &amp; memory</span><span class="chip">Middleware</span><span class="chip">LangGraph state graphs</span><span class="chip">Conditional edges</span><span class="chip">Supervisor multi-agent</span></div></div><div><h3>NLP &amp; models</h3><div class="chips"><span class="chip">Hugging Face Hub</span><span class="chip">Transformers pipelines</span><span class="chip">BERT</span><span class="chip">NLI zero-shot</span><span class="chip">Sentence Transformers</span></div></div><div><h3>Data &amp; structure</h3><div class="chips"><span class="chip">Pydantic</span><span class="chip">JSON Schema</span><span class="chip">Structured output</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span></div></div></article>
+  <div class="stack">
+    <article class="tile"><h3>Stack</h3><div class="chips"><span class="chip">Python 3.12</span><span class="chip">OpenAI SDK</span><span class="chip">Groq</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Chroma</span><span class="chip">Hugging Face</span><span class="chip">PyTorch</span><span class="chip">tiktoken</span><span class="chip">Tavily</span><span class="chip">pypdf</span><span class="chip">Pydantic</span><span class="chip">PostgreSQL</span><span class="chip">Pipenv</span><span class="chip">dotenv</span><span class="chip">Git &amp; GitHub</span></div></article>
+    <article class="tile stack">
+      <div><h3>Education</h3><ul class="plain"><li>Southern University Bangladesh</li></ul></div>
+      <div><h3>Languages</h3><ul class="plain"><li>English <span>C2 · Fluent</span></li><li>Bengali <span>C2 · Fluent</span></li><li>Hindi <span>A2 · Basic</span></li></ul></div>
+      <div><h3>Certifications</h3><ul class="plain"><li>Meta Blueprint Certification</li><li>Google Ads Certification</li><li>TikTok Ads Certification</li></ul></div>
+    </article>
+  </div>
+</div>
+  </div>
+</section>
+<section id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2 id="contact-h" style="margin-top:10px">Let's build something useful.</h2>
+        <p class="lead">I'm open to remote AI engineering roles: LLM apps, RAG, agents and automation, in any time zone.</p>
+        <div class="ctas"><a class="btn primary" href="mailto:sifatazwad789@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a><a class="btn" href="https://www.linkedin.com/in/azwad-sifat-24986b451/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a><a class="btn" href="https://wa.me/8801895639106" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2.2 2.3 4.3 4.6 4.8l1.2-1.2 1.7.8-.4 1.6c-3.4.4-7.4-3.3-7.4-7.1l1.6-.4.8 1.7z"/></svg>WhatsApp</a></div>
+      </div>
+      <dl class="rows">
+        <div class="row"><dt>Email</dt><dd id="email"><a href="mailto:sifatazwad789@gmail.com">sifatazwad789@gmail.com</a></dd><button class="copy" type="button" data-copy="sifatazwad789@gmail.com" data-target="email">Copy</button></div>
+        <div class="row"><dt>Phone</dt><dd id="phone">+880 1895-639106</dd><button class="copy" type="button" data-copy="+8801895639106" data-target="phone">Copy</button></div>
+        <div class="row"><dt>WhatsApp</dt><dd><a href="https://wa.me/8801895639106" target="_blank" rel="noopener">wa.me/8801895639106</a></dd><span></span></div>
+        <div class="row"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/azwad-sifat-24986b451/" target="_blank" rel="noopener">linkedin.com/in/azwad-sifat-24986b451</a></dd><span></span></div>
+        <div class="row"><dt>Based in</dt><dd>Chattogram, Bangladesh · UTC+6</dd><span></span></div>
+      </dl>
+    </div>
+    
+    <footer><span>© 2026 Azwad Sifat</span><span>AI Engineer</span></footer>
+  </div>
+</section>
+</main>
+<nav class="dock" aria-label="Sections">
+  <a class="dock-cv" href="mailto:sifatazwad789@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+  <div class="dock-links"><a href="#builds">Builds</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
