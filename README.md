@@ -1,7 +1,28 @@
-# Azwad Sifat — AI Engineer
+# Azwad Sifat · AI Engineer
 
-Static portfolio site: LLM apps, RAG with citations, LangChain agents with memory, LangGraph and multi-agent systems.
+Portfolio site for AI engineering roles: LLM apps, RAG with cited answers, LangChain agents with memory, and LangGraph multi-agent workflows.
 
 Live: https://sifatazwad879-coder.github.io/AI-Engineer/
 
-Plain HTML/CSS/JS, no build step. Served by GitHub Pages from the `main` branch root.
+## Pages
+
+| File | What it is |
+| --- | --- |
+| `index.html` | Home: hero, the four-layer stack, the **Ask my CV** demo, experience, contact |
+| `builds.html` | The ten builds, filterable by layer, with how each works and why it's built that way |
+| `learning.html` | Completed training, the courses being studied now, and a built/next map of the stack |
+| `404.html` | Not-found page for GitHub Pages |
+| `files/` | CV and résumé PDFs linked from every page |
+
+## Ask my CV
+
+The home page runs real semantic search over the CV in the browser. The CV was split into 24 chunks by section,
+and the chunks and six preset questions were embedded offline with `all-MiniLM-L6-v2` (mean-pooled, normalised),
+then stored as int8 in `assets/rag-data.js`. `assets/site.js` computes cosine similarity live and cites only chunks
+scoring 0.30 or more. Answer text is pre-written from the retrieved chunks, since the site has no model behind it.
+
+If the CV changes, re-embed the chunks with the same model and regenerate `assets/rag-data.js`.
+
+## Stack
+
+Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves it from the root of the `main` branch.

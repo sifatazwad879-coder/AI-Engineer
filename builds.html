@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Builds · Azwad Sifat, AI Engineer</title>
+<meta name="description" content="Ten working Python builds by Azwad Sifat: a streaming chatbot with token budgets, semantic search, RAG with citations, web-search and memory agents, middleware, a LangGraph review loop and a multi-agent supervisor.">
+<meta property="og:title" content="Ten AI engineering builds · Azwad Sifat">
+<meta property="og:description" content="From one API call to a team of agents: ten working Python builds, with how each works and why it's built that way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sifatazwad879-coder.github.io/AI-Engineer/builds.html">
+<meta property="og:image" content="https://sifatazwad879-coder.github.io/AI-Engineer/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sifatazwad879-coder.github.io/AI-Engineer/builds.html">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="">Azwad Sifat <span>AI Engineer</span></a>
+    <a class="btn" href="files/Azwad_Sifat_CV_AI_Engineer.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <h1>Ten builds, from one API call to a team of agents</h1>
+    <p class="lead">Each one is a working Python 3.12 project from NeonLearn's AI Engineering course, runnable from a clean Pipenv environment. They run in order: each layer uses what the one before it taught. For every build, here's what it does, how it works and why it's built that way.</p>
+    <div class="filters" role="group" aria-label="Filter builds by layer">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All <small>10</small></button>
+      <button class="filter f-llm" type="button" data-filter="llm" aria-pressed="false">LLM apps <small>3</small></button>
+      <button class="filter f-ret" type="button" data-filter="retrieval" aria-pressed="false">Retrieval <small>2</small></button>
+      <button class="filter f-agt" type="button" data-filter="agents" aria-pressed="false">Agents <small>3</small></button>
+      <button class="filter f-orc" type="button" data-filter="orchestration" aria-pressed="false">Orchestration <small>2</small></button>
+    </div>
+    <p class="count" id="count" aria-live="polite">Showing all 10 builds.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="blist">
+
+    <article class="build l-llm" id="b01" data-layer="llm">
+      <div class="b-num" aria-hidden="true">01</div>
+      <div class="b-main">
+        <h2>Streaming LLM chatbot with token budgets</h2>
+        <span class="b-layer">LLM apps</span>
+        <p class="b-desc">A terminal chatbot on the Groq OpenAI-compatible API that streams its replies and controls its own cost.</p>
+        <ul class="ticks">
+          <li>Sliding-window trimming, plus summaries of early turns, so long chats keep fitting the context window</li>
+          <li>Token counting with the Llama 3.1 tokenizer and <code>tiktoken</code>, a prompt cap and a daily token budget</li>
+          <li>Estimated cost per session, a tuned system role and LLM parameters, and an object-oriented design</li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>Python</code><code>OpenAI SDK</code><code>Groq</code><code>Transformers</code><code>tiktoken</code></div>
+      </div>
+      <div class="why-col">
+        <figure class="dia" style="margin:0">
+          <div class="ctx" role="img" aria-label="Context window: system prompt, a summary of early turns, the recent turns kept in a sliding window, the new message, and free space under the cap"><span class="sys">system</span><span class="sum">summary</span><span class="win">recent turns</span><span class="new">new</span><span class="free">free</span></div>
+          <div class="ctx-legend"><span>0 tokens</span><span>prompt cap</span></div>
+          <figcaption>What each request sends: early turns are replaced by their summary, so the prompt stays under the cap.</figcaption>
+        </figure>
+        <h3>Why it's built this way</h3>
+        <p>Long chats overflow the context window, and every token costs money. Trimming to a sliding window keeps prompts bounded, and summarising the early turns keeps their meaning without their tokens. A daily budget turns cost from a surprise into a setting.</p>
+      </div>
+    </article>
+
+    <article class="build l-llm" id="b02" data-layer="llm">
+      <div class="b-num" aria-hidden="true">02</div>
+      <div class="b-main">
+        <h2>Sentiment and zero-shot classifier</h2>
+        <span class="b-layer">LLM apps</span>
+        <p class="b-desc">Sentiment analysis with a prompted LLM, plus a local zero-shot classifier that needs no API calls.</p>
+        <ul class="ticks">
+          <li>Prompt-engineered LLM labels</li>
+          <li>NLI zero-shot classification with a BERT-family model (DistilBERT-MNLI)</li>
+          <li>A Hugging Face pipeline running fully on device</li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>Transformers</code><code>PyTorch</code><code>Groq</code></div>
+      </div>
+      <div class="why-col">
+        <h3>Why it's built this way</h3>
+        <p>Not every label needs a hosted model. An NLI model scores how strongly the text supports each candidate label, so new labels need no training and no API call. Running both side by side shows when the extra cost of an LLM is worth paying.</p>
+      </div>
+    </article>
+
+    <article class="build l-ret" id="b03" data-layer="retrieval">
+      <div class="b-num" aria-hidden="true">03</div>
+      <div class="b-main">
+        <h2>Semantic search with embeddings</h2>
+        <span class="b-layer">Retrieval</span>
+        <p class="b-desc">Turns sentences into vectors and ranks them by meaning rather than keywords.</p>
+        <ul class="ticks">
+          <li><code>all-MiniLM-L6-v2</code> through Sentence Transformers</li>
+          <li>Cosine similarity written by hand first, then with <code>util.semantic_search</code></li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>sentence-transformers</code><code>NumPy</code></div>
+      </div>
+      <div class="why-col">
+        <h3>Why it's built this way</h3>
+        <p>Keyword search misses paraphrases. Embeddings put sentences with similar meaning close together, so a search for “can't log in” can find “reset my password”. Writing cosine similarity by hand first means the library call is a choice, not a black box.</p>
+        <a class="link" href="./#ask">See the same model search my CV</a>
+      </div>
+    </article>
+
+    <article class="build l-ret" id="b04" data-layer="retrieval">
+      <div class="b-num" aria-hidden="true">04</div>
+      <div class="b-main">
+        <h2>RAG: chat with your PDFs</h2>
+        <span class="b-layer">Retrieval</span>
+        <p class="b-desc">Question answering over a PDF knowledge base that only answers from its sources and cites them.</p>
+        <ul class="ticks">
+          <li><code>pypdf</code> loading, token-aware chunking and normalised MiniLM embeddings</li>
+          <li>A persistent Chroma store (cosine HNSW), with MD5 content IDs so re-ingesting a document never duplicates it</li>
+          <li>A grounded-only system prompt with <code>[Source N]</code> citations and an explicit “not enough information” fallback</li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>LangChain</code><code>Chroma</code><code>HF embeddings</code><code>pypdf</code><code>Groq</code></div>
+      </div>
+      <div class="why-col">
+        <h3>Why it's built this way</h3>
+        <p>Grounding is the point. The model may only answer from retrieved chunks and must cite them, so every claim can be checked. When retrieval comes back thin, it says so instead of guessing. Content-hash IDs make ingestion safe to run twice.</p>
+        <a class="link" href="./#ask">Run its retrieval step on my CV</a>
+      </div>
+    </article>
+
+    <article class="build l-agt" id="b05" data-layer="agents">
+      <div class="b-num" aria-hidden="true">05</div>
+      <div class="b-main">
+        <h2>Web-search AI agent</h2>
+        <span class="b-layer">Agents</span>
+        <p class="b-desc">A LangChain agent that decides when to call tools and keeps context across turns.</p>
+        <ul class="ticks">
+          <li><code>create_agent</code> with Tavily web search and a custom tool</li>
+          <li>A conversation loop with a running message history</li>
+          <li>Tool access through the Model Context Protocol (MCP)</li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>LangChain</code><code>langchain-groq</code><code>Tavily</code><code>MCP</code></div>
+      </div>
+      <div class="why-col">
+        <h3>Why it's built this way</h3>
+        <p>The agent decides when a question needs fresh information and when it can answer from what it already has. Exposing tools through MCP keeps them reusable across agents instead of wired into one.</p>
+      </div>
+    </article>
+
+    <article class="build l-llm" id="b06" data-layer="llm">
+      <div class="b-num" aria-hidden="true">06</div>
+      <div class="b-main">
+        <h2>Structured data extraction</h2>
+        <span class="b-layer">LLM apps</span>
+        <p class="b-desc">Pulls clean, typed records out of free text so downstream code can trust them.</p>
+        <ul class="ticks">
+          <li><code>PromptTemplate</code>, <code>ChatPromptTemplate</code> and <code>MessagesPlaceholder</code></li>
+          <li><code>with_structured_output</code> (JSON Schema) into Pydantic models</li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>LangChain</code><code>Pydantic</code><code>JSON Schema</code></div>
+      </div>
+      <div class="why-col">
+        <h3>Why it's built this way</h3>
+        <p>Free text is hard to build on. Binding the model's output to a Pydantic schema returns validated, typed objects, so bad data fails loudly at the boundary instead of leaking into the rest of the system.</p>
+      </div>
+    </article>
+
+    <article class="build l-agt" id="b07" data-layer="agents">
+      <div class="b-num" aria-hidden="true">07</div>
+      <div class="b-main">
+        <h2>Persistent agent memory</h2>
+        <span class="b-layer">Agents</span>
+        <p class="b-desc">Agents that remember across sessions and keep separate conversation threads.</p>
+        <ul class="ticks">
+          <li>Checkpointers: <code>InMemorySaver</code> first, then <code>PostgresSaver</code></li>
+          <li>A thread ID per conversation, with history read back from Postgres</li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>LangGraph checkpoint</code><code>PostgreSQL</code></div>
+      </div>
+      <div class="why-col">
+        <h3>Why it's built this way</h3>
+        <p>In-memory state disappears when the process restarts. Saving checkpoints to Postgres lets a conversation pick up days later, and thread IDs keep each conversation's history separate.</p>
+      </div>
+    </article>
+
+    <article class="build l-agt" id="b08" data-layer="agents">
+      <div class="b-num" aria-hidden="true">08</div>
+      <div class="b-main">
+        <h2>Agent middleware</h2>
+        <span class="b-layer">Agents</span>
+        <p class="b-desc">Controls agent behaviour without touching the agent's core logic.</p>
+        <ul class="ticks">
+          <li><code>SummarizationMiddleware</code> compresses long chats automatically</li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>LangChain middleware</code></div>
+      </div>
+      <div class="why-col">
+        <h3>Why it's built this way</h3>
+        <p>Rules like “compress long histories” belong around the agent, not inside it. Middleware keeps the agent's own logic small and lets one rule apply to every agent.</p>
+      </div>
+    </article>
+
+    <article class="build l-orc" id="b09" data-layer="orchestration">
+      <div class="b-num" aria-hidden="true">09</div>
+      <div class="b-main">
+        <h2>Write → review → revise workflow</h2>
+        <span class="b-layer">Orchestration</span>
+        <p class="b-desc">A stateful graph that drafts an article, scores it and revises until it is good enough.</p>
+        <ul class="ticks">
+          <li>A draft node and a scoring node joined by conditional edges</li>
+          <li>Loops until a score of 10 or 3 revisions, feeding the reviewer's notes back into each draft</li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>LangGraph</code><code>Groq</code></div>
+      </div>
+      <div class="why-col">
+        <figure class="dia" style="margin:0">
+          <svg viewBox="0 0 360 150" role="img" aria-label="Graph: Draft goes to Review. If the score is 10 or there have been 3 revisions, the graph ends. Otherwise it returns to Draft with the reviewer's notes.">
+            <defs><marker id="a9" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker><marker id="a9h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hi" d="M0 0L8 4L0 8z"/></marker></defs>
+            <rect class="n" x="8" y="22" width="84" height="40" rx="10"/><text x="50" y="47" text-anchor="middle">Draft</text>
+            <rect class="n hi" x="138" y="22" width="92" height="40" rx="10"/><text x="184" y="47" text-anchor="middle">Review</text>
+            <rect class="n" x="282" y="22" width="68" height="40" rx="10"/><text x="316" y="47" text-anchor="middle">End</text>
+            <path class="e" d="M92 42H134" marker-end="url(#a9)"/>
+            <path class="e hi" d="M230 42H278" marker-end="url(#a9h)"/>
+            <text class="t-mute" x="254" y="16" text-anchor="middle">score 10</text>
+            <text class="t-mute" x="254" y="80" text-anchor="middle">or 3 revisions</text>
+            <path class="e" d="M184 62V112H50V66" marker-end="url(#a9)"/>
+            <text class="t-mute" x="117" y="130" text-anchor="middle">otherwise: revise with notes</text>
+          </svg>
+          <figcaption>A conditional edge after Review picks the next node.</figcaption>
+        </figure>
+        <h3>Why it's built this way</h3>
+        <p>One-shot generation has no quality bar. A reviewer node scores each draft, and a conditional edge decides whether to revise with its notes or stop. The revision cap guarantees the loop ends and puts a ceiling on its cost.</p>
+      </div>
+    </article>
+
+    <article class="build l-orc" id="b10" data-layer="orchestration">
+      <div class="b-num" aria-hidden="true">10</div>
+      <div class="b-main">
+        <h2>Multi-agent supervisor</h2>
+        <span class="b-layer">Orchestration</span>
+        <p class="b-desc">A team of agents where one supervisor delegates to specialists.</p>
+        <ul class="ticks">
+          <li>The supervisor pattern, with each specialist exposed to the supervisor as a tool</li>
+        </ul>
+        <div class="b-stack" aria-label="Stack"><code>LangChain</code><code>LangGraph</code></div>
+      </div>
+      <div class="why-col">
+        <figure class="dia" style="margin:0">
+          <svg viewBox="0 0 360 150" role="img" aria-label="A supervisor agent connected to three specialist agents, each called as a tool.">
+            <rect class="n hi" x="120" y="10" width="120" height="40" rx="10"/><text x="180" y="35" text-anchor="middle">Supervisor</text>
+            <path class="e" d="M150 50L60 92M180 50V92M210 50L300 92"/>
+            <rect class="n" x="10" y="92" width="100" height="40" rx="10"/><text x="60" y="117" text-anchor="middle">Specialist</text>
+            <rect class="n" x="130" y="92" width="100" height="40" rx="10"/><text x="180" y="117" text-anchor="middle">Specialist</text>
+            <rect class="n" x="250" y="92" width="100" height="40" rx="10"/><text x="300" y="117" text-anchor="middle">Specialist</text>
+            <text class="t-mute" x="180" y="148" text-anchor="middle">each specialist is a tool the supervisor can call</text>
+          </svg>
+        </figure>
+        <h3>Why it's built this way</h3>
+        <p>One agent holding every tool gets worse at choosing between them. A supervisor routes each task to a focused specialist and assembles the result, and each specialist stays small enough to test on its own.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <section aria-labelledby="next-h" style="padding-top:72px">
+    <div class="sec-head" style="margin-bottom:20px">
+      <h2 id="next-h">Want to go deeper on one of these?</h2>
+      <p>I'm happy to walk through the code, the trade-offs, or what I'd change to run it in production.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn primary" href="mailto:sifatazwad789@gmail.com">Email me</a>
+      <a class="btn" href="learning.html">What I'm learning next</a>
+    </div>
+  </section>
+
+  <footer class="foot"><span>© 2026 Azwad Sifat</span><span><a href="files/Azwad_Sifat_CV_AI_Engineer.pdf" target="_blank" rel="noopener">CV</a>, <a href="files/Azwad_Sifat_Resume_AI_Engineer.pdf" target="_blank" rel="noopener">Résumé</a>, <a href="https://www.linkedin.com/in/azwad-sifat-24986b451/" target="_blank" rel="noopener">LinkedIn</a></span></footer>
+</div>
+</main>
+
+<nav class="dock" aria-label="Site">
+  <a class="dock-cta" href="mailto:sifatazwad789@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+  <div class="dock-links"><a href="./">Home</a><a href="builds.html" aria-current="page">Builds</a><a href="learning.html">Learning</a><a href="./#contact">Contact</a></div>
+</nav>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
