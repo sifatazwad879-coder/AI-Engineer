@@ -16,8 +16,8 @@ Live: https://sifatazwad879-coder.github.io/AI-Engineer/
 
 ## Ask my CV
 
-The home page runs real semantic search over the CV in the browser. The CV's profile, skills, builds, training and contact
-sections were split into 19 chunks, and the chunks and six preset questions were embedded offline with `all-MiniLM-L6-v2` (mean-pooled, normalised),
+The home page runs real semantic search over the CV in the browser. The CV's profile, contact, availability, skills, builds, training and education
+sections were split into 20 chunks, and the chunks and six preset questions were embedded offline with `all-MiniLM-L6-v2` (mean-pooled, normalised),
 then stored as int8 in `assets/rag-data.js`. `assets/site.js` computes cosine similarity live and cites only chunks
 scoring 0.30 or more. Answer text is pre-written from the retrieved chunks, since the site has no model behind it.
 
