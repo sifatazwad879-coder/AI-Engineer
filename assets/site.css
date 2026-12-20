@@ -234,23 +234,14 @@ section { padding-block: 96px 0; scroll-margin-top: 16px; }
 .job-top h3 { font-size: 22px; }
 .job-top h3 span { color: var(--muted); font-weight: 400; }
 .job-when { font-size: 15px; color: var(--muted); }
+.job-top .link { font-size: 15px; }
+.job-sum { font-size: 17px; color: var(--ink); }
+.job-stack { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.job ul.ticks code { font-size: .86em; }
 ul.ticks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
 ul.ticks li { position: relative; padding-left: 20px; }
 ul.ticks li::before { content: ""; position: absolute; left: 2px; top: .66em; width: 7px; height: 7px; border-radius: 2px; background: var(--c, var(--mint)); }
 ul.ticks b { color: var(--ink); font-weight: 600; }
-.carry { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15px; }
-.carry caption { text-align: left; color: var(--ink); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; padding-bottom: 6px; }
-.carry caption span { display: block; margin-top: 6px; font-size: 16px; font-weight: 400; color: var(--ink-2); letter-spacing: 0; }
-.carry th { text-align: left; font-weight: 500; color: var(--muted); font-size: 14px; padding: 14px 16px 10px 0; border-bottom: 1px solid var(--line-2); }
-.carry td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.carry td:first-child { color: var(--ink-2); width: 50%; }
-.carry td:last-child { color: var(--ink); }
-.carry td:last-child::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); margin-right: 10px; vertical-align: 2px; }
-@media (max-width: 640px) {
-  .carry thead { display: none; }
-  .carry tr { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .carry td { padding: 0; border: 0; width: auto !important; }
-}
 
 /* ---------- why hire me ---------- */
 .why { display: grid; gap: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
@@ -369,11 +360,14 @@ footer.foot a { color: var(--ink-2); text-underline-offset: 3px; }
 .yt:hover img { opacity: .95; }
 .yt .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border-radius: 50%; display: grid; place-items: center; background: rgba(11, 15, 23, .78); border: 1px solid rgba(255, 255, 255, .25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .yt .play svg { width: 22px; height: 22px; margin-left: 3px; }
-.yt .fallback { position: absolute; inset: 0; display: grid; place-items: end center; padding: 20px 20px 22%; text-align: center; color: var(--muted); font-size: 14px; background: radial-gradient(60% 80% at 50% 40%, rgba(var(--glow-rgb), .14), transparent 70%); }
+.yt .fallback { position: absolute; inset: 0; display: grid; place-items: end center; padding: 20px 20px 8%; text-align: center; color: var(--muted); font-size: 14px; background: radial-gradient(60% 80% at 50% 40%, rgba(var(--glow-rgb), .14), transparent 70%); }
 .course iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .course-body { padding: 18px 20px 20px; display: grid; gap: 10px; align-content: start; }
 .course-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
 .course-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--mint)); }
+.course-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--mint); border: 1px solid rgba(var(--mint-rgb), .35); background: rgba(var(--mint-rgb), .08); border-radius: 999px; padding: 3px 10px 3px 8px; }
+.badge svg { width: 13px; height: 13px; }
 .course h3 { font-size: 19px; line-height: 1.3; }
 .course p { font-size: 15px; }
 .course .adds { color: var(--ink); }

@@ -10,7 +10,7 @@ Live: https://sifatazwad879-coder.github.io/AI-Engineer/
 | --- | --- |
 | `index.html` | Home: hero, the four-layer stack, the **Ask my CV** demo, experience, contact |
 | `builds.html` | The ten builds, filterable by layer, with how each works and why it's built that way |
-| `learning.html` | Completed training, the courses being studied now, and a built/next map of the stack |
+| `learning.html` | Seven completed courses (NeonLearn plus six more), and a map of what is built versus learned |
 | `404.html` | Not-found page for GitHub Pages |
 | `files/` | CV and résumé PDFs linked from every page |
 

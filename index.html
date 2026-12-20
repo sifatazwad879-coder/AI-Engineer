@@ -100,29 +100,20 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="exp-h">Experience</h2>
-      <p>Four years on the growth side of an AI product, with real budgets, real users and a metric to hit every week.</p>
+      <p>Hands-on AI engineering in Python, across every layer of an LLM product, from a single model call to a team of agents.</p>
     </div>
     <article class="job">
-      <div class="job-top"><h3>Marketer &amp; Copywriter <span>at Google, remote</span></h3><span class="job-when">2022 to present</span></div>
+      <div class="job-top"><h3>AI Engineer <span>independent projects, remote</span></h3><a class="link" href="builds.html">See all ten builds</a></div>
+      <p class="job-sum">Ten working LLM applications built end to end in Python 3.12, from a raw API call and a tokenizer up to LangGraph multi-agent systems.</p>
       <ul class="ticks">
-        <li><b>Grew paid acquisition for Gemini AI subscriptions</b> and YouTube Premium, owning <b>$5M a year</b> ($400K+ a month) across Google, Meta and TikTok.</li>
-        <li><b>Data every day:</b> SQL, GA4, AppsFlyer and Looker to analyse CPA, ROAS, CAC/LTV and cohort retention, then turn it into budget and roadmap decisions.</li>
-        <li><b>Ran experiments at scale:</b> built a Meta A/B testing framework that cut CAC 25% and lifted conversion rate 30%.</li>
-        <li><b>Automated workflows:</b> a HubSpot, Zapier and Calendly nurture funnel tracked to closed-won revenue. Demo bookings rose 40% and the team saved 10+ hours a week.</li>
-        <li><b>Documented systems:</b> wrote the Paid Ads Team Playbook in Notion and Loom. Setup errors fell 90% and onboarding dropped to 3 days.</li>
+        <li style="--c:var(--l-ret)"><b>RAG with citations:</b> question answering over PDFs with <code>pypdf</code> loading, token-aware chunking, normalised MiniLM embeddings and a persistent Chroma store. Answers come only from the retrieved sources, cite them as <code>[Source N]</code>, and say so when the sources run out. MD5 content IDs make re-ingestion idempotent.</li>
+        <li style="--c:var(--l-llm)"><b>Cost control:</b> a streaming chatbot on the Groq OpenAI-compatible API with sliding-window trimming, summaries of early turns, token counting with the Llama 3.1 tokenizer and <code>tiktoken</code>, a prompt cap and a daily token budget.</li>
+        <li style="--c:var(--l-agt)"><b>Agents:</b> a LangChain web-search agent with Tavily and MCP tools, persistent memory with LangGraph checkpointers on PostgreSQL (one thread per conversation), and <code>SummarizationMiddleware</code> for long chats.</li>
+        <li style="--c:var(--l-orc)"><b>Orchestration:</b> a LangGraph write → review → revise graph whose conditional edges stop at a score of 10 or 3 revisions, and a supervisor that delegates to specialist agents exposed as tools.</li>
+        <li style="--c:var(--l-llm)"><b>Structured output and NLP:</b> typed extraction into Pydantic models with JSON Schema, and zero-shot NLI classification with DistilBERT-MNLI running on device.</li>
       </ul>
+      <p class="job-stack">Python 3.12, OpenAI SDK, Groq, LangChain, LangGraph, Chroma, Hugging Face Transformers, Sentence Transformers, PyTorch, tiktoken, Tavily, MCP, Pydantic, PostgreSQL, Pipenv</p>
     </article>
-    <table class="carry" style="margin-top:56px">
-      <caption>What carries over<span>Growth work on Gemini AI trained the same instincts an AI product needs.</span></caption>
-      <thead><tr><th scope="col">At Google</th><th scope="col">In AI engineering</th></tr></thead>
-      <tbody>
-        <tr><td>Owning $5M a year against CPA and ROAS targets</td><td>Cost per call and token budgets treated as product requirements</td></tr>
-        <tr><td>An A/B framework that cut CAC 25%</td><td>Measuring a change against a baseline before shipping it</td></tr>
-        <tr><td>SQL, GA4 and Looker every day</td><td>Reading the data to find out why retrieval or an agent misbehaves</td></tr>
-        <tr><td>An automated funnel tracked to closed-won revenue</td><td>Agent workflows tied to a business outcome, not a demo</td></tr>
-        <tr><td>A team playbook that cut setup errors 90%</td><td>Documentation another engineer can run from</td></tr>
-      </tbody>
-    </table>
   </div>
 </section>
 
@@ -142,16 +133,18 @@
   <div class="wrap">
     <div class="teaser">
       <div>
-        <div class="sec-head" style="margin-bottom:0"><h2 id="learn-h">What I'm learning next</h2>
-        <p>The ten builds came out of NeonLearn's AI Engineering Full Course. Now I'm studying what turns a prototype into a product: deployment with FastAPI and Docker, evals and guardrails, GraphRAG on Neo4j, tracing with Langfuse, and voice agents.</p></div>
+        <div class="sec-head" style="margin-bottom:0"><h2 id="learn-h">Seven courses, all completed</h2>
+        <p>NeonLearn's AI Engineering Full Course produced the ten builds. Six more took me into what turns a prototype into a product: deployment with FastAPI and Docker, evals and guardrails, GraphRAG on Neo4j, deep agents, tracing with Langfuse, and voice agents.</p></div>
         <div class="ctas"><a class="btn" href="learning.html">See the learning path</a></div>
       </div>
-      <ul class="mini-list" aria-label="Courses">
+      <ul class="mini-list" aria-label="Completed courses">
         <li>AI Engineering Full Course, NeonLearn <span>10 projects</span></li>
         <li>Build and deploy a real AI app <span>Production</span></li>
+        <li>AI Engineer Full Course in 3 Hours <span>The whole field</span></li>
         <li>AI Engineer Master Course <span>GraphRAG, Langfuse</span></li>
         <li>AI Agents Full Course <span>Voice agents</span></li>
         <li>Machine Learning Explained <span>Foundations</span></li>
+        <li>Top 1% Engineer in the AI Era <span>Craft</span></li>
       </ul>
     </div>
   </div>
